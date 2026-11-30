@@ -128,9 +128,39 @@ export class PagosPage{
     const fechaFormateada = `${anio}${mes}${dia}`; 
 
     await this.loteButton.fill(fechaFormateada);
-    //await this.ejecutarPagoButton.click();
+    await this.ejecutarPagoButton.click();
 
     }
+
+        async PagoCuotaMasParcial (nroPoliza){
+        await this.nroPolizaButton.selectOption({ label: nroPoliza });
+        const textoCuota = await this.page.locator('#NewDirectBillPayment-EditDBPaymentScreen-DistributionAmountsLV-groupsAggInvoice-0-InvoiceUnpaidAmount').innerText();
+        //limpiamos el string de cualquiersigno
+        const numeroLimpio = textoCuota.replace(/[^0-9.]/g, '');
+        //pasamos de string a numero
+        const valorNumerico = parseFloat(numeroLimpio); 
+        const pagoExceso = valorNumerico * 1.1; 
+        //metemos el monto en el box como string
+        await this.montoBox.fill(pagoExceso.toString());
+        await this.empresaButton.selectOption({ index: 1 });
+        await this.entidadButton.fill('780');
+        await this.pageClick.click();
+        await expect(this.entidadMessages).toBeVisible();
+        await this.remesaButton.fill('2047594');
+
+    const hoy = new Date();
+    // 2. Extraemos el Año (AAAA), Mes (MM) y Día (DD) asegurando que tengan dos dígitos
+    const anio = hoy.getFullYear(); // Devuelve por ejemplo 2026
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0'); // Los meses van de 0 a 11, por eso sumamos 1
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    // 3. Unimos todo en una constante con formato AAAAMMDD
+    const fechaFormateada = `${anio}${mes}${dia}`; 
+
+    await this.loteButton.fill(fechaFormateada);
+    await this.ejecutarPagoButton.click();
+
+    }
+    
 
 
 }

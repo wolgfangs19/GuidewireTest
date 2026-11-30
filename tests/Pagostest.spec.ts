@@ -7,23 +7,35 @@ import { CuentaPage } from '../pages/BC/BC.CuentaPage';
 
 
 test ('pago parcial', async ({page}) => {
+    test.setTimeout(800000); 
     await page.goto('https://bc-l2dryrun-lasdapre.lasegunda.epsilon3-andromeda.guidewire.net/BillingCenter.do');
-    const nroCuenta='974575';
-    const nroPoliza ='6-41001425-1';
 
+    const nrosPolizas =['4-69605608'];
+    
+//'4-69619872',
+    const cuenta = new CuentaPage(page);
+    const pago = new PagosPage(page);
     const login = new LoginPage(page);
+    const escritorio = new EscritorioPage(page);
+    
     await login.hacerLogin('su','gw');
 
-    const escritorio = new EscritorioPage(page);
-    await escritorio.buscarCuenta(nroCuenta);
 
-    const cuenta = new CuentaPage(page);
-    await cuenta.nuevoPago();
+    for (const nroPoliza of nrosPolizas) {
+        await page.getByRole('menuitem', { name: 'Escritorio', exact: true }).click();
+        await escritorio.buscarPoliza(nroPoliza);
+        await cuenta.cuentaButton.click();
+        await cuenta.nuevoPago();
+        const polizaPagar =  nroPoliza + '-1';
+        
+        await pago.PagoParcial(polizaPagar);
+        //await pago.PagoCuota(polizaPagar);    
+        //await pago.PagoCuotaMasParcial(polizaPagar);
+        //await pago.PagoTotalPoliza(polizaPagar);
+        //await pago.PagoExceso(polizaPagar);
+        await page.getByRole('menuitem', { name: 'Escritorio', exact: true }).click();
+                    
+        }
 
-    const pago = new PagosPage(page);
-    //await pago.PagoParcial(nroPoliza);
-    //await pago.PagoCuota(nroPoliza);    
-    //await pago.PagoTotalPoliza(nroPoliza);
-    await pago.PagoExceso(nroPoliza);
 
 });

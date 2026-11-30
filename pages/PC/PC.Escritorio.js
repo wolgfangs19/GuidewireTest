@@ -4,7 +4,7 @@ export  class EscritorioPagePC {
     constructor(page){
         this.page= page;
         this.escritoriomessagespc = page.locator('#gw-pageTitle:has-text("Mi resumen")');
-        this.buscarCuentaButtonpc = page.locator('#TabBar-AccountTab [data-gw-click="toggleSubMenu"]');
+        this.buscarCuentaButtonpc = page.locator('#TabBar-AccountTab .gw-icon--expand');
         this.buscarCuentaBoxpc = page.locator('input[name="TabBar-AccountTab-AccountTab_AccountNumberSearchItem"]');
         this.buscarButtonpc = page.locator('#TabBar-AccountTab-AccountTab_AccountNumberSearchItem_Button');
     }
