@@ -1,0 +1,59 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/BC/BC.LoginPage';
+import { CuentaPagepc } from '../pages/PC/PC.cuenta';
+import { EscritorioPagePC } from '../pages/PC/PC.Escritorio';
+import { SolicitudesNuevaspc } from '../pages/PC/PC.solicitudesNuevas';
+import { SolicitudesNuevaspcAP } from '../pages/PC/PC.SolicitudAP';
+
+
+test('Emitir poliza', async ({ page }) => {
+
+    test.setTimeout(800000); 
+
+    const CANTIDAD_POLIZAS = 1; 
+    const polizasGeneradas = [];
+    await page.goto('https://pc-l2dryrun-lasdapre.lasegunda.epsilon3-andromeda.guidewire.net/');
+    //await page.goto('https://pc-qa-lasdadev.lasegunda.beta3-andromeda.guidewire.net/');
+
+       
+    const login = new LoginPage(page);
+    const escritorioPage = new EscritorioPagePC(page);
+    const cuentaPage = new CuentaPagepc(page);
+    const solicitudesNuevas = new SolicitudesNuevaspc(page);
+    const solicitudAp = new SolicitudesNuevaspcAP(page);
+
+    const nroCuenta ='3201';
+    const nroAgente ='4527';
+
+   
+    
+    await login.hacerLogin('su','gw');
+
+    for (let i = 1; i <= CANTIDAD_POLIZAS; i++) {
+    
+
+    await escritorioPage.buscarCuentaPC(nroCuenta);   
+    await cuentaPage.nuevaSolicitudButton.click();
+    await solicitudesNuevas.seleccionarAgente(nroAgente);
+    await solicitudAp.seleccionarAP();
+    
+    await solicitudesNuevas.botonCotizacion.click();
+    await solicitudesNuevas.emitirPolizaConfirmando();
+    
+    const nuevaPoliza = await solicitudesNuevas.obtenerNumPoliza();
+
+      if (nuevaPoliza) {
+            polizasGeneradas.push(nuevaPoliza);
+        }
+        await page.waitForTimeout(3000);
+        await page.getByRole('menuitem', { name: 'Escritorio', exact: true }).click();
+         await page.waitForTimeout(5000); 
+    }
+
+    // ---- REPORTE IMPRESO COMPACTO AL FINALIZAR TODO ----
+    console.log('\n--- PÓLIZAS EMITIDAS ---');
+    polizasGeneradas.forEach((poliza) => {
+        console.log(poliza); 
+    });
+
+});

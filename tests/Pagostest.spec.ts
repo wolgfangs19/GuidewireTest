@@ -9,8 +9,9 @@ import { CuentaPage } from '../pages/BC/BC.CuentaPage';
 test ('pago parcial', async ({page}) => {
     test.setTimeout(800000); 
     await page.goto('https://bc-l2dryrun-lasdapre.lasegunda.epsilon3-andromeda.guidewire.net/BillingCenter.do');
+    //await page.goto('https://bc-qa-lasdadev.lasegunda.beta3-andromeda.guidewire.net/BillingCenter.do');
 
-    const nrosPolizas =['4-69605608'];
+    const nrosPolizas =['30-60612208'];
     
 //'4-69619872',
     const cuenta = new CuentaPage(page);

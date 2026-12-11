@@ -9,7 +9,8 @@ export  class SolicitudesNuevaspc {
         this.nroAgenteBox =  page.locator('input[name="OrganizationSearchPopup-OrganizationSearchPopupScreen-OrganizationSearchDV-ProducerCode"]');
         this.nombreAgente  = page.getByText('ALEMANDI, HECTOR CARLOS');
         this.seleccionarAgenteButton = page.locator('#OrganizationSearchPopup-OrganizationSearchPopupScreen-OrganizationSearchResultsLV-0-_Select');
-        this.seleccionarAutos = page.locator('#NewSubmission-NewSubmissionScreen-ProductOffersDV-ProductSelectionLV-1-addSubmission')
+        this.seleccionarAutos = page.locator('tr.gw-standard-row').filter({ hasText: 'Automotores' }).getByRole('button', { name: 'Elegir' });
+        
         this.tituloTipoPoliza = this.page.getByRole('heading', { name: 'Tipo de póliza' });
         this.desplegableTipoPolizaAU = this.page.locator('#SubmissionWizard-SubmissionWizard_CA7PolicyType_ExtScreen-CA7PolicyTypeInputSet-PolicyType');
         this.opcionAutomotores = this.page.locator('option').filter({ hasText: 'Automotores' });
